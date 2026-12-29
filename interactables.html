@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactables &middot; Agustin Valdes Martinez</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="wide">
+  <header>
+    <h1>Agustin Valdes Martinez</h1>
+    <p class="tagline">One-line description of what you do. [placeholder]</p>
+    <nav>
+      <a href="index.html">Summary</a>
+      <a href="research.html">Research</a>
+      <a href="interactables.html" class="active">Interactables</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>K / Ag Zeeman Splitting Explorer</h2>
+    <p>
+      Hyperfine&ndash;Zeeman structure of <sup>41</sup>K and <sup>109</sup>Ag. Pick any two
+      eigenstates (within one manifold or across the ground, D1 and D2 manifolds), then drag the
+      field slider, or click and drag directly on any plot, to see the transition frequency and
+      whether the transition is allowed.
+    </p>
+
+    <div class="kag" id="kag">
+      <div class="kag-title" id="kag-title"></div>
+
+      <div class="kag-bar">
+        <fieldset class="kag-group">
+          <legend>Species</legend>
+          <label><input type="radio" name="kag-species" value="41K" checked> <sup>41</sup>K</label>
+          <label><input type="radio" name="kag-species" value="109Ag"> <sup>109</sup>Ag</label>
+        </fieldset>
+        <fieldset class="kag-group">
+          <legend>State labels</legend>
+          <label><input type="radio" name="kag-basis" value="coupled" checked> Coupled |F, m<sub>F</sub>&rang;</label>
+          <label><input type="radio" name="kag-basis" value="uncoupled"> Uncoupled |m<sub>I</sub>, m<sub>J</sub>&rang;</label>
+        </fieldset>
+        <div class="kag-note" id="kag-basis-note"></div>
+      </div>
+
+      <div class="kag-field">
+        <label for="kag-slider">Field (G)</label>
+        <input type="range" id="kag-slider" min="0" max="1000" step="0.1" value="286">
+        <input type="text" id="kag-entry" inputmode="decimal" aria-label="Magnetic field in gauss" size="8">
+      </div>
+
+      <div class="kag-grid">
+        <div class="kag-plots">
+          <canvas id="kag-plot-top" class="kag-canvas" style="height:200px"></canvas>
+          <canvas id="kag-plot-main" class="kag-canvas" style="height:380px"></canvas>
+          <canvas id="kag-plot-gap" class="kag-canvas" style="height:230px"></canvas>
+        </div>
+
+        <div class="kag-side">
+          <div class="kag-state kag-a">
+            <h3>State A</h3>
+            <select id="kag-manifold-0" aria-label="State A manifold"></select>
+            <select id="kag-state-0" aria-label="State A level"></select>
+          </div>
+          <div class="kag-state kag-b">
+            <h3>State B</h3>
+            <select id="kag-manifold-1" aria-label="State B manifold"></select>
+            <select id="kag-state-1" aria-label="State B level"></select>
+          </div>
+
+          <div class="kag-result" id="kag-result"></div>
+          <div class="kag-rule" id="kag-e1"></div>
+          <div class="kag-rule" id="kag-m1"></div>
+          <pre class="kag-details" id="kag-details"></pre>
+        </div>
+      </div>
+    </div>
+
+    <details class="kag-notes">
+      <summary>Model notes</summary>
+      <p>
+        All Hamiltonians are H/h in MHz with B in gauss. Fine-structure manifolds are treated
+        independently (no light shifts). Constants for <sup>41</sup>K are from T. G. Tiecke,
+        <em>Properties of Potassium</em> (tables 9&ndash;10), with hyperfine-free centroids from
+        Phys. Rev. A 74, 032503 (2006). For <sup>109</sup>Ag (I = 1/2, no quadrupole term),
+        A(5S<sub>1/2</sub>) is from Dahmen &amp; Penselin (1967); the 5P hyperfine constants and
+        the centroids (NIST ASD, isotope-averaged) are those used in my simulation script.
+        &mu;(<sup>109</sup>Ag) &lt; 0, so F = 1 lies below F = 0. g<sub>J</sub> use ideal LS values.
+      </p>
+      <p>
+        Transitions are classified (E1/M1) from the actual eigenvectors at the selected field:
+        parity plus angular factors, so rules that are exact at B = 0 (&Delta;F, &Delta;m<sub>F</sub>)
+        become &ldquo;weakly allowed&rdquo; through field mixing. Strengths are relative angular
+        factors (reduced matrix elements set to 1), not rates; higher multipoles are not evaluated.
+        Labels (F, m<sub>F</sub>) refer to the zero-field limit and uncoupled labels to the
+        high-field limit of the same adiabatic branch. Absolute optical frequencies carry model
+        and reference uncertainties; the displayed digits are numerical precision, not
+        experimental accuracy.
+      </p>
+    </details>
+  </main>
+
+  <footer>
+    <a href="mailto:avaldesm@uchicago.edu">Email</a>
+  </footer>
+
+  <script src="js/kag-physics.js"></script>
+  <script src="js/kag-explorer.js"></script>
+</body>
+</html>
